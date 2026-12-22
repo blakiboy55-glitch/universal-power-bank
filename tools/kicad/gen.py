@@ -396,7 +396,7 @@ EN_TITLES = {
     "501": "UPB-SCH-501 Battery-pack BMS Interface (BQ76952)",
 }
 
-FONT_FACE = "Noto Sans Bengali"
+FONT_FACE = "DejaVu Sans"
 
 
 def emit_sheet(sheet, lib, page_index):
