@@ -133,6 +133,10 @@ def load_netlist(path=NETLIST):
 
 
 CSS = """
+@font-face {
+  font-family: "UPB Bengali";
+  src: url("../../tools/fonts/NotoSansBengali.ttf") format("truetype");
+}
 @page {
   size: A4;
   margin: 13mm 11mm 15mm 11mm;
@@ -143,7 +147,7 @@ CSS = """
   }
 }
 * { box-sizing: border-box; }
-body { font-family: "Lohit Bengali", "DejaVu Sans", sans-serif; font-size: 8.6pt;
+body { font-family: "UPB Bengali", "DejaVu Sans", sans-serif; font-size: 8.6pt;
        line-height: 1.38; color: #111; margin: 0; }
 h1 { font-size: 20pt; margin: 0 0 4pt; color: #12355b; }
 h2 { font-size: 13pt; margin: 0 0 4pt; color: #12355b; page-break-after: avoid; }
