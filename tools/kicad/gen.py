@@ -534,7 +534,7 @@ def emit_root(sheets):
     t.append('\t(generator "upb_kicad_gen")')
     t.append('\t(generator_version "1.0")')
     t.append('\t(uuid "%s")' % ROOT_UUID)
-    t.append('\t(paper "A3")')
+    t.append('\t(paper "A2")')
     t.append("\t(title_block")
     t.append('\t\t(title "Universal Smart Power Bank Module — KiCad schematic set")')
     t.append('\t\t(date "%s")' % DATE)

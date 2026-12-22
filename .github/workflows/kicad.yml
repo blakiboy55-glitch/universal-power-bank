@@ -68,5 +68,5 @@ jobs:
             echo "exports unchanged"
           else
             git commit -m "Update KiCad schematic and exports"
-            git push origin HEAD:exports
+            git push --force origin HEAD:exports
           fi
