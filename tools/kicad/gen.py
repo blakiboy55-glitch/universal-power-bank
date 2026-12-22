@@ -398,6 +398,49 @@ EN_TITLES = {
 
 FONT_FACE = "DejaVu Sans"
 
+EN_NOTES = {
+    "101": [
+        "Battery pack: 1S-7S Li-ion/Li-Po, 1S-8S LiFePO4, 3.2-30 V (DEC-037).",
+        "J101 XT90 -> F101 40 A fuse -> D101 SMBJ33A TVS -> Q101/Q102 back-to-back FETs (gate bias R101/R102/D102).",
+        "Q101/Q102 = SiR880BDP-T1-RE3, 80 V / 70.6 A (Tc) - TI PMP41062 BOM item 40.",
+        "R103/R104/D103: VBAT_PACK / 11 -> ADC_VBAT (2.73 V at 30 V).",
+        "DEC-059: R101 top tied to VBAT_IN (drain side) so the gate stays off on reverse polarity.",
+        "No charger on this sheet (DEC-044); future charging documented only (DEC-045).",
+    ],
+    "201": [
+        "U210 BQ25756 (36-pin + pad 37, TI SLUSEN5A): Q211-Q214 SiR880BDP-T1-RE3; L2101 10 uH; R2101 2 mOhm; R2102 5 mOhm.",
+        "U211 TPS25751D (38-pin, TI SLVSH93A Table 5-1): VBUS_IN/DRAIN -> VBUS_F; PPHV -> CH1_PPHV.",
+        "U212 CAT24C512 EEPROM (0x50) on the TPS25751D I2Cc bus; BQ25756 on the same bus (CH1_I2C_SCL/SDA).",
+        "Settings from TI PMP41062 BOM (docs/08): ICHG 2.49 kOhm, ILIM 5.23 kOhm, FSW 30.1 kOhm, FB 1.00 MOhm / 55 kOhm.",
+        "CH1_SS_*_B nets = USB-C flip orientation (OPEN-026); the orientation mux is not selected yet.",
+        "1S: one BQ25756 per USB-C channel; 20 A limit -> about 55-60 W at 3.2 V, derated (DEC-059).",
+    ],
+    "301": [
+        "U310 TPS55288 (26-pin, TI SLVSF01B): buck-side HS/LS FETs Q311/Q312; boost leg integrated; SW2/BOOT2.",
+        "U311 HUSB382: pin numbers are not published by Hynetek - pin names are used as pin numbers (provisional, docs/10).",
+        "Output: VBUS -> R3101 10 mOhm sense -> J311 USB-A; ISP/ISN and CSPA/CSNA Kelvin across the same shunt.",
+        "VIN (pin 3) = VBAT_PACK; EN/UVLO divider R3109/R3110; FSW, MODE, CDC, ILIM, COMP values per datasheet (OPEN-027).",
+        "HUSB382 DPA/DMA -> CH1_A_DP/DN; USB 2.0 data (hub) shares the same lines - OPEN-022 still open.",
+    ],
+    "401": [
+        "U401 ESP32-S3 (QFN56, 57 pins, Espressif v2.2): I2C control, ADC, GPIO, USB D+/D-; not the 10 Gbps data path.",
+        "U402 USB7206C (100-pin VQFN, Microchip DS00003850A): UP -> CH1; DS1 -> CH2; DS2 -> CH3; DS3-DS5 and port 6 unused (DP -> 3.3 V, DM -> 10 kOhm pull-up).",
+        "USB-C SS lanes: CHn_SS_TXDP/TXDM hub DS TX; CHn_SS_RXDP/RXDM hub DS RX; *_B nets OPEN-026 (mux).",
+        "USB-C data topology OPEN-021: FlexConnect lets any USB-C port take the host role (DEC-061).",
+        "OLED J401: 1.3-inch 128x64, SSD1306/SH1106, 3.3 V, I2C 0x3C/0x3D (DEC-042).",
+        "VCORE rail drawn with capacitors only; VCORE source (internal regulator or external) to be confirmed from the datasheet (OPEN-028).",
+        "SPI flash not selected yet - SPI strap resistors set (CFG_NON_REM 200 kOhm pull-down, CFG_BC_EN 10 kOhm pull-down).",
+    ],
+    "501": [
+        "BQ76952 is inside the battery pack (DEC-049): U501 is drawn here as a reference, not on the module PCB.",
+        "BQ76952 48-pin TQFP (TI SLUSE13B): VC0-VC16 per cell; SRP/SRN Kelvin; SCL/SDA/ALERT -> J501.",
+        "J501: 1 GND, 2 BMS_SCL, 3 BMS_SDA, 4 BMS_ALERT, 5 BMS_REG3V3, 6 PACK_NTC.",
+        "R502/R503 3.3 kOhm I2C pull-ups to BMS_REG3V3; R504 10 kOhm ALERT pull-up; C502 BMS_REG3V3 capacitor.",
+        "Module-side NTC: TH501 103AT + R501 10 kOhm (+3V3) + C501; PACK_NTC net.",
+        "BMS_REG18 (pin 24) capacitor 2.2 uF; CP1 (pin 46) capacitor 1 uF to BAT (pin 47).",
+    ],
+}
+
 
 def emit_sheet(sheet, lib, page_index):
     page_w, page_h = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}[sheet.paper]
@@ -428,14 +471,21 @@ def emit_sheet(sheet, lib, page_index):
     t.append("\t)")
 
     # title text and notes
-    t.append('\t(text "UPB-SCH-%s · %s"' % (sheet.number, esc(sheet.title)))
+    t.append('\t(text "%s"' % esc(EN_TITLES.get(sheet.number, sheet.title)))
     t.append("\t\t(exclude_from_sim no)")
     t.append("\t\t(at 20.32 14.0 0)")
     t.append('\t\t(effects (font (face "%s") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))' % FONT_FACE)
     t.append('\t\t(uuid "%s")' % uid("txt", "title", sheet.number))
     t.append("\t)")
     y = 20.32
-    for i, line in enumerate(sheet.notes):
+    lines = EN_NOTES.get(sheet.number, sheet.notes)
+    if sheet.number in ("202", "203"):
+        ck = "CH" + sheet.number[2]
+        lines = [ln.replace("CH1", ck) for ln in lines]
+    if sheet.number in ("302", "303"):
+        ck = "CH" + sheet.number[2] + "_A"
+        lines = [ln.replace("CH1_A", ck) for ln in lines]
+    for i, line in enumerate(lines):
         t.append('\t(text "%s"' % esc(line))
         t.append("\t\t(exclude_from_sim no)")
         t.append("\t\t(at 20.32 %s 0)" % num(y))
