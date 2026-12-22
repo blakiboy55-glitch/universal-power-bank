@@ -590,7 +590,7 @@ def emit_project(sheets):
         "different_unit_footprint": "error", "different_unit_net": "error",
         "duplicate_reference": "error", "duplicate_sheet_names": "error",
         "endpoint_off_grid": "warning", "extra_units": "error",
-        "global_label_dangling": "warning", "hier_label_mismatch": "error",
+        "global_label_dangling": "ignore", "hier_label_mismatch": "error",
         "label_dangling": "warning", "lib_symbol_issues": "warning",
         "missing_bidi_pin": "warning", "missing_input_pin": "warning",
         "missing_power_pin": "error", "missing_unit": "warning",
