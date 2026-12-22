@@ -384,6 +384,21 @@ def sheet_instances_block(page):
     return '(sheet_instances\n\t\t(path "/"\n\t\t\t(page "%s")\n\t\t)\n\t)' % page
 
 
+EN_TITLES = {
+    "101": "UPB-SCH-101 Input Power Path & Protection",
+    "201": "UPB-SCH-201 USB-C Channel 1 (BQ25756 + TPS25751D + USB-C)",
+    "202": "UPB-SCH-202 USB-C Channel 2 (BQ25756 + TPS25751D + USB-C)",
+    "203": "UPB-SCH-203 USB-C Channel 3 (BQ25756 + TPS25751D + USB-C)",
+    "301": "UPB-SCH-301 USB-A Channel 1 (TPS55288 + HUSB382 + USB-A 5A)",
+    "302": "UPB-SCH-302 USB-A Channel 2 (TPS55288 + HUSB382 + USB-A 5A)",
+    "303": "UPB-SCH-303 USB-A Channel 3 (TPS55288 + HUSB382 + USB-A 5A)",
+    "401": "UPB-SCH-401 MCU / OLED / USB7206C Data",
+    "501": "UPB-SCH-501 Battery-pack BMS Interface (BQ76952)",
+}
+
+FONT_FACE = "Noto Sans Bengali"
+
+
 def emit_sheet(sheet, lib, page_index):
     page_w, page_h = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}[sheet.paper]
     top = 22.86 + 3.6 * len(sheet.notes) + 5.08
@@ -401,11 +416,11 @@ def emit_sheet(sheet, lib, page_index):
     t.append('\t(uuid "%s")' % sheet.uuid)
     t.append('\t(paper "%s")' % sheet.paper)
     t.append("\t(title_block")
-    t.append('\t\t(title "%s")' % esc(sheet.title))
+    t.append('\t\t(title "%s")' % esc(EN_TITLES.get(sheet.number, sheet.title)))
     t.append('\t\t(date "%s")' % DATE)
     t.append('\t\t(rev "%s")' % REV)
     t.append('\t\t(company "Universal Smart Power Bank Module")')
-    t.append('\t\t(comment 1 "UPB-SCH-%s / %s")' % (sheet.number, esc(sheet.title)))
+    t.append('\t\t(comment 1 "UPB-SCH-%s / %s")' % (sheet.number, esc(EN_TITLES.get(sheet.number, ""))))
     t.append("\t)")
     t.append("\t(lib_symbols")
     for sym in sorted(used):
@@ -416,7 +431,7 @@ def emit_sheet(sheet, lib, page_index):
     t.append('\t(text "UPB-SCH-%s · %s"' % (sheet.number, esc(sheet.title)))
     t.append("\t\t(exclude_from_sim no)")
     t.append("\t\t(at 20.32 14.0 0)")
-    t.append("\t\t(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))")
+    t.append('\t\t(effects (font (face "%s") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))' % FONT_FACE)
     t.append('\t\t(uuid "%s")' % uid("txt", "title", sheet.number))
     t.append("\t)")
     y = 20.32
@@ -424,7 +439,7 @@ def emit_sheet(sheet, lib, page_index):
         t.append('\t(text "%s"' % esc(line))
         t.append("\t\t(exclude_from_sim no)")
         t.append("\t\t(at 20.32 %s 0)" % num(y))
-        t.append("\t\t(effects (font (size 1.5 1.5)) (justify left bottom))")
+        t.append('\t\t(effects (font (face "%s") (size 1.5 1.5)) (justify left bottom))' % FONT_FACE)
         t.append('\t\t(uuid "%s")' % uid("txt", sheet.number, i))
         t.append("\t)")
         y += 3.4
