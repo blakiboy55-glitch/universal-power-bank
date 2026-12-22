@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1684 1191" width="1684" height="1191">
+<title>UPB-SCH-101 — Input Power Path &amp; Protection</title>
+<desc>Universal Smart Power Bank Module, sheet 1 of 6. Battery input, fuse, TVS, reverse-polarity protection, gate bias, bulk decoupling. A3 420x297 mm.</desc>
+<defs>
+<style>
+.w{stroke:#0a8f2a;stroke-width:2.2;fill:none;stroke-linecap:round}
+.s{stroke:#8b1a1a;stroke-width:2.2;fill:#ffffff}
+.sn{stroke:#8b1a1a;stroke-width:2.2;fill:none;stroke-linecap:round}
+.pn{fill:#a3241f;font-size:13px;font-weight:600}
+.nm{fill:#141414;font-size:14px}
+.rf{fill:#0b4f9e;font-size:15px;font-weight:700}
+.vl{fill:#7a1414;font-size:13px}
+.nt{fill:#0a6f22;font-size:14px;font-weight:700}
+.tl{fill:#0f172a;font-size:24px;font-weight:700}
+.hh{fill:#0b4f9e;font-size:16px;font-weight:700}
+.nb{fill:#2b3a4a;font-size:13px}
+.nbs{fill:#2b3a4a;font-size:11.5px}
+.bo{fill:none;stroke:#c8a12a;stroke-width:1.8;stroke-dasharray:8 6}
+.j{fill:#0a8f2a}
+</style>
+<g id="rV"><path class="w" d="M0,-52V-26M0,26V52"/><rect class="s" x="-8" y="-26" width="16" height="52"/></g>
+<g id="rH"><path class="w" d="M-52,0H-26M26,0H52"/><rect class="s" x="-26" y="-8" width="52" height="16"/></g>
+<g id="cV"><path class="w" d="M0,-34V-8M0,8V34"/><path class="sn" d="M-17,-8H17M-17,8H17" stroke-width="3.4"/></g>
+<g id="gnd"><path class="sn" d="M-19,0H19M-12,8H12M-5,16H5"/></g>
+<g id="zV"><path class="w" d="M0,-34V-12M0,12V34"/><path class="s" d="M-12,-12L12,-12L0,12Z"/><path class="sn" d="M-16,12H16M-16,12L-21,7M16,12L21,17"/></g>
+<g id="ledH"><path class="w" d="M-34,0H-14M14,0H34"/><path class="s" d="M-14,-12L14,0L-14,12Z"/><path class="sn" d="M14,-12V12"/><path class="sn" d="M-3,-17L5,-25M5,-17L13,-25"/></g>
+<g id="tvsV"><path class="w" d="M0,-34V-20M0,20V34"/><path class="s" d="M-14,-20L14,-20L0,0L14,20L-14,20Z"/></g>
+<g id="nfetL"><path class="w" d="M-40,0H-21"/><path class="sn" d="M-21,-15V15" stroke-width="2.6"/><path class="sn" d="M-10,-17V17" stroke-width="4.4"/><path class="w" d="M0,-40V-17M0,17V40"/><path fill="#8b1a1a" d="M-10,0L-1,-6L-1,6Z"/></g>
+<g id="nfetM"><path class="w" d="M40,0H21"/><path class="sn" d="M21,-15V15" stroke-width="2.6"/><path class="sn" d="M10,-17V17" stroke-width="4.4"/><path class="w" d="M0,-40V-17M0,17V40"/><path fill="#8b1a1a" d="M10,0L1,-6L1,6Z"/></g>
+</defs>
+
+<rect width="1684" height="1191" fill="#ffffff"/>
+<rect x="30" y="30" width="1624" height="1131" fill="none" stroke="#22303f" stroke-width="2.6"/>
+<rect x="40" y="40" width="1604" height="1111" fill="none" stroke="#22303f" stroke-width="1"/>
+
+<text class="tl" x="60" y="92">UPB-SCH-101 · ইনপুট পাওয়ার পাথ</text>
+<text class="nb" x="62" y="116">Battery input, fuse, reverse-polarity protection, gate bias, bulk decoupling — Sheet 1 of 6</text>
+<text class="nbs" x="62" y="136">নেট ও পার্ট নম্বর ল্যাটিনে; ব্যাখ্যা বাংলায়। Q1–Q4 = SiR880BDP-T1-RE3 (TI PMP41062 BOM থেকে যাচাইকৃত)।</text>
+
+<!-- ============ A : input chain ============ -->
+<rect class="bo" x="50" y="160" width="780" height="420"/>
+<text class="hh" x="66" y="188">A · ব্যাটারি ইনপুট, ফিউজ, TVS ও রিভার্স-পোলারিটি</text>
+
+<text class="rf" x="90" y="246">J1</text>
+<rect class="s" x="90" y="256" width="70" height="120"/>
+<path class="w" d="M160,290H186"/>
+<path class="sn" d="M160,282H170V298H160" stroke-width="1.8"/>
+<path class="w" d="M160,350H186"/>
+<path class="sn" d="M160,342H170V358H160" stroke-width="1.8"/>
+<text class="pn" x="174" y="282">1</text>
+<text class="pn" x="174" y="342">2</text>
+<text class="nm" x="102" y="296">+</text>
+<text class="nm" x="102" y="356">−</text>
+<text class="vl" x="90" y="396">XT90 (AMASS)</text>
+<text class="nt" x="192" y="276">BATT+</text>
+<text class="nbs" x="192" y="318">3.2–30 V</text>
+<use href="#gnd" transform="translate(206,350)"/>
+<text class="nbs" x="190" y="386">PGND</text>
+
+<use href="#rH" transform="translate(300,290)"/>
+<text class="rf" x="278" y="270">F1</text>
+<text class="vl" x="262" y="330">40 A · 32 V</text>
+<path class="w" d="M186,290H248"/>
+<path class="w" d="M352,290H420"/>
+
+<circle class="j" cx="420" cy="290" r="4.5"/>
+<path class="w" d="M420,290V320"/>
+<use href="#tvsV" transform="translate(420,354)"/>
+<path class="w" d="M420,388V416"/>
+<use href="#gnd" transform="translate(420,416)"/>
+<text class="rf" x="440" y="322">D1</text>
+<text class="vl" x="440" y="342">SMBJ33A</text>
+<text class="nbs" x="440" y="360">33 V standoff</text>
+<text class="nt" x="360" y="272">VBAT_IN</text>
+
+<path class="w" d="M420,290H520V306"/>
+<use href="#nfetL" transform="translate(560,346)"/>
+<text class="rf" x="536" y="292">Q1</text>
+<path class="w" d="M560,386V420"/>
+<use href="#nfetM" transform="translate(660,346)"/>
+<text class="rf" x="676" y="292">Q2</text>
+<path class="w" d="M660,386V420"/>
+<path class="w" d="M560,420H660"/>
+<circle class="j" cx="560" cy="420" r="4.5"/>
+<circle class="j" cx="660" cy="420" r="4.5"/>
+<text class="nt" x="566" y="452">MID_SRC</text>
+<path class="w" d="M660,306V262H730"/>
+<text class="nt" x="736" y="270">VBAT_PACK</text>
+
+<path class="w" d="M514,346V470"/>
+<path class="w" d="M706,346V470"/>
+<path class="w" d="M514,470H706"/>
+<circle class="j" cx="610" cy="470" r="4.5"/>
+<path class="w" d="M610,470V496"/>
+<text class="nt" x="616" y="510">G_DRV</text>
+
+<!-- ============ B : gate bias + bulk ============ -->
+<rect class="bo" x="850" y="160" width="380" height="420"/>
+<text class="hh" x="866" y="188">B · গেট বায়াস ও ক্ল্যাম্প</text>
+
+<text class="nt" x="916" y="232" text-anchor="middle">BATT+</text>
+<path class="w" d="M916,240V262"/>
+<use href="#rV" transform="translate(916,314)"/>
+<text class="rf" x="930" y="306">R1</text>
+<text class="vl" x="930" y="324">10 kΩ</text>
+<path class="w" d="M916,366V398"/>
+<circle class="j" cx="916" cy="398" r="4.5"/>
+<path class="w" d="M916,398H1090"/>
+<text class="nt" x="866" y="392">G_DRV</text>
+
+<use href="#zV" transform="translate(982,470)"/>
+<text class="rf" x="998" y="460">D2</text>
+<text class="vl" x="998" y="478">15 V</text>
+<path class="w" d="M982,398V436"/>
+<circle class="j" cx="982" cy="398" r="4.5"/>
+<path class="w" d="M982,504V548"/>
+
+<use href="#rV" transform="translate(1070,470)"/>
+<text class="rf" x="1086" y="460">R2</text>
+<text class="vl" x="1086" y="478">100 kΩ</text>
+<path class="w" d="M1070,398V418"/>
+<circle class="j" cx="1070" cy="398" r="4.5"/>
+<path class="w" d="M1070,522V548"/>
+
+<path class="w" d="M916,548H1090"/>
+<circle class="j" cx="982" cy="548" r="4.5"/>
+<circle class="j" cx="1070" cy="548" r="4.5"/>
+<text class="nt" x="916" y="574">MID_SRC</text>
+<text class="nbs" x="866" y="596">MID_SRC = Q1/Q2-এর source জোড়া</text>
+
+<!-- ============ C : bulk caps ============ -->
+<rect class="bo" x="1250" y="160" width="380" height="420"/>
+<text class="hh" x="1266" y="188">C · বাল্ক ডিকাপলিং</text>
+
+<path class="w" d="M1300,250H1500"/>
+<text class="nt" x="1300" y="242">VBAT_PACK</text>
+<use href="#cV" transform="translate(1350,320)"/>
+<path class="w" d="M1350,286V250"/><circle class="j" cx="1350" cy="250" r="4.5"/>
+<path class="w" d="M1350,354V400"/><use href="#gnd" transform="translate(1350,400)"/>
+<text class="rf" x="1300" y="436">C1</text>
+<text class="vl" x="1332" y="436">100 µF / 50 V</text>
+<use href="#cV" transform="translate(1470,320)"/>
+<path class="w" d="M1470,286V250"/><circle class="j" cx="1470" cy="250" r="4.5"/>
+<path class="w" d="M1470,354V400"/><use href="#gnd" transform="translate(1470,400)"/>
+<text class="rf" x="1420" y="474">C2</text>
+<text class="vl" x="1452" y="474">10 µF / 50 V</text>
+<text class="nbs" x="1266" y="512">প্যাক থেকে আসা তারের ইনডাক্ট্যান্সে</text>
+<text class="nbs" x="1266" y="530">রিপল ভোল্টেজ বাড়ে — তাই বাল্ক ও</text>
+<text class="nbs" x="1266" y="548">সিরামিক দুটোই রাখা হলো।</text>
+
+<!-- ============ D : monitoring ============ -->
+<rect class="bo" x="50" y="600" width="900" height="380"/>
+<text class="hh" x="66" y="628">D · ভোল্টেজ মনিটরিং ও স্ট্যাটাস</text>
+
+<text class="nt" x="140" y="672" text-anchor="middle">VBAT_PACK</text>
+<path class="w" d="M140,680V696"/>
+<use href="#rV" transform="translate(140,742)"/>
+<text class="rf" x="156" y="734">R3</text><text class="vl" x="156" y="752">100 kΩ</text>
+<path class="w" d="M140,794V820"/>
+<circle class="j" cx="140" cy="820" r="4.5"/>
+<use href="#rV" transform="translate(140,872)"/>
+<text class="rf" x="156" y="864">R4</text><text class="vl" x="156" y="882">10 kΩ</text>
+<path class="w" d="M140,924V950"/>
+<use href="#gnd" transform="translate(140,950)"/>
+<path class="w" d="M140,820H250"/>
+<text class="nt" x="262" y="812">ADC_VBAT</text>
+<text class="nbs" x="262" y="830">30 V → 2.73 V</text>
+<use href="#zV" transform="translate(288,880)"/>
+<path class="w" d="M250,820H288V846"/><circle class="j" cx="250" cy="820" r="4.5"/>
+<path class="w" d="M288,914V942"/><use href="#gnd" transform="translate(288,942)"/>
+<text class="rf" x="306" y="872">D3</text><text class="vl" x="306" y="890">BZT52C3V3</text>
+
+<text class="nt" x="500" y="700">+3V3</text>
+<path class="w" d="M500,708V740H516"/>
+<use href="#rH" transform="translate(576,740)"/>
+<text class="rf" x="550" y="712">R5</text><text class="vl" x="542" y="774">1 kΩ</text>
+<path class="w" d="M628,740H652"/>
+<use href="#ledH" transform="translate(690,740)"/>
+<path class="w" d="M724,740H748"/>
+<use href="#gnd" transform="translate(748,740) rotate(90)"/>
+<text class="rf" x="674" y="700">D4</text><text class="vl" x="652" y="720">PWR LED</text>
+
+<text class="nbs" x="66" y="902">R3/R4: 30 V-এ 2.73 V, 3.2 V-এ 0.29 V — ESP32-S3 ADC রেঞ্জের ভিতরে; D3 শুধু সুরক্ষার জন্য।</text>
+<text class="nbs" x="66" y="922">কারেন্ট সেন্সিং: BQ25756-এর ভিতরের ADC (IAC/IBAT, 15-bit) — আলাদা IC লাগছে না।</text>
+<text class="nbs" x="66" y="942">R5/D4: 30 V প্যাকে PWR LED সবসময় জ্বলবে; GPIO দিয়ে বন্ধ করার অপশন PCB-তে রাখা হবে।</text>
+
+<!-- ============ E : notes ============ -->
+<rect class="bo" x="970" y="600" width="660" height="380"/>
+<text class="hh" x="986" y="628">E · ডিজাইন নোট</text>
+<g class="nbs">
+<text x="986" y="656">1. প্যাক রেঞ্জ 3.2–30 V; 8S Li-ion (33.6 V) ও 9S LiFePO4</text>
+<text x="986" y="674">   (32.85 V) বাদ — DEC-037।</text>
+<text x="986" y="698">2. F1 = 40 A: 3.2 V-এ 100 W-এ ইনপুট ≈ 33 A; 20% হেডরুম।</text>
+<text x="986" y="722">3. রিভার্স পোলারিটি: Q1/Q2 drain বাইরের দিকে — দুটি body</text>
+<text x="986" y="740">   diode বিপরীতে, তাই উল্টো প্যাকে পথ বন্ধ।</text>
+<text x="986" y="764">4. Q1–Q4 = SiR880BDP-T1-RE3 (80 V, 70.6 A Tc, PowerPAK</text>
+<text x="986" y="782">   SO-8) — TI PMP41062 BOM item 40, যাচাইকৃত।</text>
+<text x="986" y="806">5. TVS 33 V standoff: 30 V-এর উপরে, BQ25756-এর VAC</text>
+<text x="986" y="824">   abs-max 85 V-এর অনেক নিচে)।</text>
+<text x="986" y="848">6. এই শিটে চার্জার নেই — DEC-044। ভবিষ্যৎ USB-C PD 65 W</text>
+<text x="986" y="866">   ও DC 12–24 V চার্জিং শুধু নথিতে (DEC-045)।</text>
+<text x="986" y="890">7. সূত্র: TI SLUSEN5A, PMP41062 (TIDMBT8/TIDMBT9),</text>
+<text x="986" y="908">   Littelfuse SMBJ সিরিজ, USB Type-C Spec R2.2।</text>
+<text x="986" y="932">8. এই শিট EDA-তে খোলা বা ERC-রান করা হয়নি।</text>
+</g>
+
+<!-- ============ title block ============ -->
+<rect x="1180" y="1000" width="450" height="140" fill="#ffffff" stroke="#22303f" stroke-width="2"/>
+<path d="M1180,1030H1630M1180,1060H1630M1180,1090H1630M1180,1118H1630M1440,1000V1140" stroke="#22303f" stroke-width="1"/>
+<g class="nbs">
+<text x="1188" y="1022">Project</text><text x="1188" y="1052">Document</text><text x="1188" y="1082">Size / Sheet</text><text x="1188" y="1110">Doc No. / Rev</text><text x="1188" y="1134">Date</text>
+<text x="1448" y="1022">Universal Smart Power Bank Module</text>
+<text x="1448" y="1052">Input Power Path &amp; Protection</text>
+<text x="1448" y="1082">A3 · 420 × 297 mm · 1 of 6</text>
+<text x="1448" y="1110">UPB-SCH-101 / Rev 1.0</text>
+<text x="1448" y="1134">2026-12-22</text>
+</g>
+</svg>

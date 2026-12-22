@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG → PNG এক্সপোর্টার · Universal Power Bank</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;margin:0;padding:24px;background:#f4f6f9;color:#12202e}
+h1{font-size:19px;margin:0 0 6px}
+p{font-size:13px;color:#4a5a6a;margin:0 0 18px;line-height:1.5}
+.card{background:#fff;border:1px solid #d8e1ea;border-radius:10px;padding:18px;max-width:640px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=file]{font-size:13px;margin-bottom:14px;display:block}
+select,button{font-size:13px;padding:7px 10px;border-radius:7px;border:1px solid #c3d0dc;background:#fff}
+button{background:#0b4f9e;color:#fff;border:0;font-weight:600;cursor:pointer;margin-left:8px}
+button:disabled{background:#9fb2c6;cursor:default}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+#log{font-size:12px;color:#2b3a4a;white-space:pre-wrap;margin-top:14px;font-family:Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<h1>SVG → PNG এক্সপোর্টার</h1>
+<p>এই পৃষ্ঠাটি ইন্টারনেট ছাড়াই চলে। <code>02-Visual-Schematics/SVG/</code> ফোল্ডারের এক বা একাধিক <code>.svg</code> ফাইল বেছে নিন — পৃষ্ঠাটি সেগুলোকে নির্দিষ্ট স্কেলে রেন্ডার করে PNG হিসেবে ডাউনলোড করবে। ফাইলের নাম ও আঁকা কনটেন্ট অপরিবর্তিত থাকে।</p>
+
+<div class="card">
+  <label for="files">SVG ফাইল বাছুন (একাধিক বাছা যাবে)</label>
+  <input type="file" id="files" accept=".svg,image/svg+xml" multiple>
+
+  <div class="row">
+    <label for="scale" style="margin:0">রেজোলিউশন:</label>
+    <select id="scale">
+      <option value="2">2× (1684 × 1191)</option>
+      <option value="4" selected>4× (3368 × 2382)</option>
+      <option value="6">6× (5052 × 3573)</option>
+    </select>
+    <button id="go" disabled>PNG তৈরি করুন</button>
+  </div>
+  <div id="log"></div>
+</div>
+
+<script>
+const input = document.getElementById('files');
+const go = document.getElementById('go');
+const log = document.getElementById('log');
+const scaleSel = document.getElementById('scale');
+
+input.addEventListener('change', () => {
+  go.disabled = input.files.length === 0;
+  log.textContent = input.files.length ? input.files.length + ' ফাইল নির্বাচিত' : '';
+});
+
+go.addEventListener('click', async () => {
+  go.disabled = true;
+  const scale = Number(scaleSel.value);
+  const out = [];
+
+  for (const file of input.files) {
+    try {
+      const text = await file.text();
+      const blob = new Blob([text], {type: 'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+
+      const img = new Image();
+      img.decoding = 'sync';
+      await new Promise((res, rej) => {
+        img.onload = res;
+        img.onerror = () => rej(new Error('SVG লোড হয়নি'));
+        img.src = url;
+      });
+
+      const vb = (text.match(/viewBox="([^"]+)"/) || [])[1];
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (vb) {
+        const p = vb.trim().split(/[\s,]+/).map(Number);
+        if (p.length === 4 && p[2] > 0 && p[3] > 0) { w = p[2]; h = p[3]; }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+
+      const pngBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(pngBlob);
+      a.download = file.name.replace(/\.svg$/i, '') + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+
+      out.push('✔ ' + a.download + '  (' + canvas.width + ' × ' + canvas.height + ')');
+    } catch (e) {
+      out.push('✘ ' + file.name + ' — ' + e.message);
+    }
+    log.textContent = out.join('\n');
+  }
+  log.textContent = out.join('\n') + '\n\nসম্পন্ন। ডাউনলোড হওয়া PNG ফাইলগুলো 02-Visual-Schematics/PNG/ ফোল্ডারে রাখুন।';
+  go.disabled = false;
+});
+</script>
+</body>
+</html>
