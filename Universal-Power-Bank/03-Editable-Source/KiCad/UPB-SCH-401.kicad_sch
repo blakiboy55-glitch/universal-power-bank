@@ -5,11 +5,11 @@
 	(uuid "f9228173-5f9f-5d72-93b5-373f2809fa4b")
 	(paper "A2")
 	(title_block
-		(title "MCU, ডিসপ্লে ও USB ডেটা — ESP32-S3, OLED, USB7206C")
+		(title "UPB-SCH-401 MCU / OLED / USB7206C Data")
 		(date "2026-12-22")
 		(rev "1.0")
 		(company "Universal Smart Power Bank Module")
-		(comment 1 "UPB-SCH-401 / MCU, ডিসপ্লে ও USB ডেটা — ESP32-S3, OLED, USB7206C")
+		(comment 1 "UPB-SCH-401 / UPB-SCH-401 MCU / OLED / USB7206C Data")
 	)
 	(lib_symbols
 		(symbol "UPB:C"
@@ -305,52 +305,52 @@
 		  )
 		)
 	)
-	(text "UPB-SCH-401 · MCU, ডিসপ্লে ও USB ডেটা — ESP32-S3, OLED, USB7206C"
+	(text "UPB-SCH-401 MCU / OLED / USB7206C Data"
 		(exclude_from_sim no)
 		(at 20.32 14.0 0)
-		(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
 		(uuid "071b52c5-7fa1-58e7-b00d-32c9727d9cf9")
 	)
-	(text "U401 ESP32-S3 (QFN56, 57 পিন, Espressif v2.2): I2C নিয়ন্ত্রণ, ADC, GPIO, USB D+/D−; ১০ Gbps ডেটা পথ নয়।"
+	(text "U401 ESP32-S3 (QFN56, 57 pins, Espressif v2.2): I2C control, ADC, GPIO, USB D+/D-; not the 10 Gbps data path."
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "a0185b67-24ef-57c6-b147-c3b87b062ba2")
 	)
-	(text "U402 USB7206C (১০০ পিন VQFN, Microchip DS00003850A): UP → CH1; DS1 → CH2; DS2 → CH3; DS3–DS5 ও port 6 unused (DP → 3.3 V, DM → 10 kΩ pull-up)।"
+	(text "U402 USB7206C (100-pin VQFN, Microchip DS00003850A): UP -> CH1; DS1 -> CH2; DS2 -> CH3; DS3-DS5 and port 6 unused (DP -> 3.3 V, DM -> 10 kOhm pull-up)."
 		(exclude_from_sim no)
 		(at 20.32 23.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "5e11a536-d177-515f-8220-9e4d439b2a5b")
 	)
-	(text "USB-C পোর্টের SS লাইন: CHn_SS_TXDP/TXDM hub DS TX; CHn_SS_RXDP/RXDM hub DS RX; *_B নেট OPEN-026 (mux)।"
+	(text "USB-C SS lanes: CHn_SS_TXDP/TXDM hub DS TX; CHn_SS_RXDP/RXDM hub DS RX; *_B nets OPEN-026 (mux)."
 		(exclude_from_sim no)
 		(at 20.32 27.12 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "cd1bd898-5f58-5443-bc2e-b379d562d862")
 	)
-	(text "USB-C ডেটা টপোলজি OPEN-021: FlexConnect দিয়ে যেকোনো USB-C পোর্ট হোস্ট ভূমিকা নিতে পারে (DEC-061)।"
+	(text "USB-C data topology OPEN-021: FlexConnect lets any USB-C port take the host role (DEC-061)."
 		(exclude_from_sim no)
 		(at 20.32 30.52 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "13d91972-21d3-569e-a5d9-981300fd1166")
 	)
-	(text "OLED J401: 1.3-inch 128×64, SSD1306/SH1106, 3.3 V, I2C 0x3C/0x3D (DEC-042)।"
+	(text "OLED J401: 1.3-inch 128x64, SSD1306/SH1106, 3.3 V, I2C 0x3C/0x3D (DEC-042)."
 		(exclude_from_sim no)
 		(at 20.32 33.92 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "c79199ed-b8c4-589d-ab7d-f6459fd140e3")
 	)
-	(text "VCORE রেল শুধু ক্যাপ দিয়ে আঁকা; VCORE-এর উৎস (internal regulator না external) ডেটাশিট পৃষ্ঠা থেকে যাচাই করতে হবে (OPEN-028)।"
+	(text "VCORE rail drawn with capacitors only; VCORE source (internal regulator or external) to be confirmed from the datasheet (OPEN-028)."
 		(exclude_from_sim no)
 		(at 20.32 37.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "6c2f585f-790d-56ae-acdb-011410e20880")
 	)
-	(text "SPI flash এখনো নির্বাচিত নয় — SPI পিনগুলোর straps সেট করা আছে (CFG_NON_REM 200 kΩ pull-down, CFG_BC_EN 10 kΩ pull-down)।"
+	(text "SPI flash not selected yet - SPI strap resistors set (CFG_NON_REM 200 kOhm pull-down, CFG_BC_EN 10 kOhm pull-down)."
 		(exclude_from_sim no)
 		(at 20.32 40.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "c08814b4-5ff2-5313-9378-8954ccb6aaa9")
 	)
 	(symbol

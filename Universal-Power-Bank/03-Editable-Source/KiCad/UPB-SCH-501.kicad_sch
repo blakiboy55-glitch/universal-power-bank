@@ -5,11 +5,11 @@
 	(uuid "ea97c870-bbb4-53e6-b11a-6b779aea8313")
 	(paper "A3")
 	(title_block
-		(title "ব্যাটারি-প্যাক BMS ইন্টারফেস — BQ76952, প্যাক কানেক্টর, NTC")
+		(title "UPB-SCH-501 Battery-pack BMS Interface (BQ76952)")
 		(date "2026-12-22")
 		(rev "1.0")
 		(company "Universal Smart Power Bank Module")
-		(comment 1 "UPB-SCH-501 / ব্যাটারি-প্যাক BMS ইন্টারফেস — BQ76952, প্যাক কানেক্টর, NTC")
+		(comment 1 "UPB-SCH-501 / UPB-SCH-501 Battery-pack BMS Interface (BQ76952)")
 	)
 	(lib_symbols
 		(symbol "UPB:BQ76952"
@@ -160,46 +160,46 @@
 		  )
 		)
 	)
-	(text "UPB-SCH-501 · ব্যাটারি-প্যাক BMS ইন্টারফেস — BQ76952, প্যাক কানেক্টর, NTC"
+	(text "UPB-SCH-501 Battery-pack BMS Interface (BQ76952)"
 		(exclude_from_sim no)
 		(at 20.32 14.0 0)
-		(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
 		(uuid "662a838c-1859-53ee-8ab9-50e4d60268ea")
 	)
-	(text "BQ76952 প্যাকের ভিতরে (DEC-049): U501 এখানে রেফারেন্স হিসেবে আঁকা — মডিউল PCB-তে নয়।"
+	(text "BQ76952 is inside the battery pack (DEC-049): U501 is drawn here as a reference, not on the module PCB."
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "8005e688-8e26-5374-af53-0a81de7795c4")
 	)
-	(text "BQ76952 ৪৮ পিন TQFP (TI SLUSE13B): VC0–VC16 প্রতি-সেল; SRP/SRN Kelvin; SCL/SDA/ALERT → J501।"
+	(text "BQ76952 48-pin TQFP (TI SLUSE13B): VC0-VC16 per cell; SRP/SRN Kelvin; SCL/SDA/ALERT -> J501."
 		(exclude_from_sim no)
 		(at 20.32 23.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "d0292410-3a2f-57a9-9842-b100248896ba")
 	)
-	(text "J501: 1 GND · 2 BMS_SCL · 3 BMS_SDA · 4 BMS_ALERT · 5 BMS_REG3V3 · 6 PACK_NTC।"
+	(text "J501: 1 GND, 2 BMS_SCL, 3 BMS_SDA, 4 BMS_ALERT, 5 BMS_REG3V3, 6 PACK_NTC."
 		(exclude_from_sim no)
 		(at 20.32 27.12 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "3641ce48-b1a8-5cab-bc02-9d5821cba97b")
 	)
-	(text "R502/R503 3.3 kΩ I2C পুল-আপ BMS_REG3V3-এ; R504 10 kΩ ALERT পুল-আপ; C502 BMS_REG3V3 ক্যাপ।"
+	(text "R502/R503 3.3 kOhm I2C pull-ups to BMS_REG3V3; R504 10 kOhm ALERT pull-up; C502 BMS_REG3V3 capacitor."
 		(exclude_from_sim no)
 		(at 20.32 30.52 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "8cbfe3e8-0632-50a4-8d14-f80a83328400")
 	)
-	(text "মডিউল-পাশের NTC: TH501 103AT + R501 10 kΩ (+3V3) + C501; PACK_NTC নেট।"
+	(text "Module-side NTC: TH501 103AT + R501 10 kOhm (+3V3) + C501; PACK_NTC net."
 		(exclude_from_sim no)
 		(at 20.32 33.92 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "7085b26b-800f-5a24-894c-8c6f530086f8")
 	)
-	(text "BMS_REG18 (pin 24) ক্যাপ 2.2 µF; CP1 (pin 46) ক্যাপ 1 µF BAT (pin 47)-এ।"
+	(text "BMS_REG18 (pin 24) capacitor 2.2 uF; CP1 (pin 46) capacitor 1 uF to BAT (pin 47)."
 		(exclude_from_sim no)
 		(at 20.32 37.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "7250c10f-c41d-52f2-aa3a-83f78d867f40")
 	)
 	(symbol

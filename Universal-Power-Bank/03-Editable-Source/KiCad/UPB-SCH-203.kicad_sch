@@ -5,11 +5,11 @@
 	(uuid "442e4836-aa3b-5d39-831f-4e43b3d1410a")
 	(paper "A2")
 	(title_block
-		(title "USB-C চ্যানেল 3 — BQ25756 + TPS25751D + USB-C কানেক্টর")
+		(title "UPB-SCH-203 USB-C Channel 3 (BQ25756 + TPS25751D + USB-C)")
 		(date "2026-12-22")
 		(rev "1.0")
 		(company "Universal Smart Power Bank Module")
-		(comment 1 "UPB-SCH-203 / USB-C চ্যানেল 3 — BQ25756 + TPS25751D + USB-C কানেক্টর")
+		(comment 1 "UPB-SCH-203 / UPB-SCH-203 USB-C Channel 3 (BQ25756 + TPS25751D + USB-C)")
 	)
 	(lib_symbols
 		(symbol "UPB:BQ25756"
@@ -353,46 +353,46 @@
 		  )
 		)
 	)
-	(text "UPB-SCH-203 · USB-C চ্যানেল 3 — BQ25756 + TPS25751D + USB-C কানেক্টর"
+	(text "UPB-SCH-203 USB-C Channel 3 (BQ25756 + TPS25751D + USB-C)"
 		(exclude_from_sim no)
 		(at 20.32 14.0 0)
-		(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
 		(uuid "af7dd35e-9c79-52b4-912b-3d9e171acb31")
 	)
 	(text "১× BQ25756 (U230) — ৩৬ পিন + pad 37 (TI SLUSEN5A); Q231–Q234 SiR880BDP-T1-RE3; L231 ১০ µH; R2301 ২ mΩ; R2302 ৫ mΩ।"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "695ab34d-55eb-5703-9a07-a89c64c85367")
 	)
 	(text "১× TPS25751D (U231) — ৩৮ পিন (TI SLVSH93A Table 5-1); VBUS_IN/DRAIN → VBUS_F; PPHV → CH3_PPHV।"
 		(exclude_from_sim no)
 		(at 20.32 23.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "b1dfb311-4bd1-5a85-9367-61b3e1f59043")
 	)
 	(text "EEPROM U232 CAT24C512 (0x50) TPS25751D-এর I2Cc বাসে; BQ25756 একই বাসে (CH3_I2C_SCL/SDA)।"
 		(exclude_from_sim no)
 		(at 20.32 27.12 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "b82b0007-3dd2-5d5c-92d3-d22a4c6326b2")
 	)
 	(text "সেটিং মান TI PMP41062 BOM (docs/08): ICHG 2.49 kΩ, ILIM 5.23 kΩ, FSW 30.1 kΩ, FB 1.00 MΩ / 55 kΩ।"
 		(exclude_from_sim no)
 		(at 20.32 30.52 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "392a22b9-ae31-5ede-bbb6-e14f0d656756")
 	)
 	(text "CH3_SS_*_B নেট = USB-C ফ্লিপ অরিয়েন্টেশন (OPEN-026); সঠিক mux এখনো নির্বাচিত নয়।"
 		(exclude_from_sim no)
 		(at 20.32 33.92 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "0fd8ad55-e908-5264-a128-e25bb5cdf059")
 	)
 	(text "১S-এ ১× BQ25756: ~২০ A সীমা, ৩.২ V-এ ~৫৫–৬০ W ডিরেটেড (DEC-059)।"
 		(exclude_from_sim no)
 		(at 20.32 37.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "7fe5d1a9-9524-5e18-90d9-2b7a7d24ac85")
 	)
 	(symbol

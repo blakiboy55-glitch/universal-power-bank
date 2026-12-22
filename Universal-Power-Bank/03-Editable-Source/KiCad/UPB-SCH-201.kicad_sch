@@ -5,11 +5,11 @@
 	(uuid "7d24706c-aa5d-52e7-84b2-3a84b4782503")
 	(paper "A2")
 	(title_block
-		(title "USB-C চ্যানেল 1 — BQ25756 + TPS25751D + USB-C কানেক্টর")
+		(title "UPB-SCH-201 USB-C Channel 1 (BQ25756 + TPS25751D + USB-C)")
 		(date "2026-12-22")
 		(rev "1.0")
 		(company "Universal Smart Power Bank Module")
-		(comment 1 "UPB-SCH-201 / USB-C চ্যানেল 1 — BQ25756 + TPS25751D + USB-C কানেক্টর")
+		(comment 1 "UPB-SCH-201 / UPB-SCH-201 USB-C Channel 1 (BQ25756 + TPS25751D + USB-C)")
 	)
 	(lib_symbols
 		(symbol "UPB:BQ25756"
@@ -353,46 +353,46 @@
 		  )
 		)
 	)
-	(text "UPB-SCH-201 · USB-C চ্যানেল 1 — BQ25756 + TPS25751D + USB-C কানেক্টর"
+	(text "UPB-SCH-201 USB-C Channel 1 (BQ25756 + TPS25751D + USB-C)"
 		(exclude_from_sim no)
 		(at 20.32 14.0 0)
-		(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
 		(uuid "f10e9b8d-f21b-5a4c-b209-6e0063563319")
 	)
-	(text "১× BQ25756 (U210) — ৩৬ পিন + pad 37 (TI SLUSEN5A); Q211–Q214 SiR880BDP-T1-RE3; L211 ১০ µH; R2101 ২ mΩ; R2102 ৫ mΩ।"
+	(text "U210 BQ25756 (36-pin + pad 37, TI SLUSEN5A): Q211-Q214 SiR880BDP-T1-RE3; L2101 10 uH; R2101 2 mOhm; R2102 5 mOhm."
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "5f641b79-ed5b-5b9b-b371-99b88009d9aa")
 	)
-	(text "১× TPS25751D (U211) — ৩৮ পিন (TI SLVSH93A Table 5-1); VBUS_IN/DRAIN → VBUS_F; PPHV → CH1_PPHV।"
+	(text "U211 TPS25751D (38-pin, TI SLVSH93A Table 5-1): VBUS_IN/DRAIN -> VBUS_F; PPHV -> CH1_PPHV."
 		(exclude_from_sim no)
 		(at 20.32 23.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "335b3e63-23c0-5291-8c4f-48c509197fcd")
 	)
-	(text "EEPROM U212 CAT24C512 (0x50) TPS25751D-এর I2Cc বাসে; BQ25756 একই বাসে (CH1_I2C_SCL/SDA)।"
+	(text "U212 CAT24C512 EEPROM (0x50) on the TPS25751D I2Cc bus; BQ25756 on the same bus (CH1_I2C_SCL/SDA)."
 		(exclude_from_sim no)
 		(at 20.32 27.12 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "1f8ff83d-c216-570b-806a-db4450edc7c2")
 	)
-	(text "সেটিং মান TI PMP41062 BOM (docs/08): ICHG 2.49 kΩ, ILIM 5.23 kΩ, FSW 30.1 kΩ, FB 1.00 MΩ / 55 kΩ।"
+	(text "Settings from TI PMP41062 BOM (docs/08): ICHG 2.49 kOhm, ILIM 5.23 kOhm, FSW 30.1 kOhm, FB 1.00 MOhm / 55 kOhm."
 		(exclude_from_sim no)
 		(at 20.32 30.52 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "cf525cd1-6ebe-56c2-93e5-e726d0fb7902")
 	)
-	(text "CH1_SS_*_B নেট = USB-C ফ্লিপ অরিয়েন্টেশন (OPEN-026); সঠিক mux এখনো নির্বাচিত নয়।"
+	(text "CH1_SS_*_B nets = USB-C flip orientation (OPEN-026); the orientation mux is not selected yet."
 		(exclude_from_sim no)
 		(at 20.32 33.92 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "aec7524b-39b6-5c52-8bc8-d7c625aaf9ff")
 	)
-	(text "১S-এ ১× BQ25756: ~২০ A সীমা, ৩.২ V-এ ~৫৫–৬০ W ডিরেটেড (DEC-059)।"
+	(text "1S: one BQ25756 per USB-C channel; 20 A limit -> about 55-60 W at 3.2 V, derated (DEC-059)."
 		(exclude_from_sim no)
 		(at 20.32 37.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "a91d9af4-804e-58f1-b5eb-1e90f0dd431f")
 	)
 	(symbol

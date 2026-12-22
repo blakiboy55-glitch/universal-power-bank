@@ -3,7 +3,7 @@
 	(generator "upb_kicad_gen")
 	(generator_version "1.0")
 	(uuid "f226f667-ab45-5f11-a98c-5e9734d7b44d")
-	(paper "A3")
+	(paper "A2")
 	(title_block
 		(title "Universal Smart Power Bank Module — KiCad schematic set")
 		(date "2026-12-22")

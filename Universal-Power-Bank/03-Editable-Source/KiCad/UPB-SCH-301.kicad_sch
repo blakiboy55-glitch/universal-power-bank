@@ -5,11 +5,11 @@
 	(uuid "14cc0b48-7b0c-5300-878d-4419ddaeb387")
 	(paper "A2")
 	(title_block
-		(title "USB-A চ্যানেল 1 — TPS55288 + HUSB382 + ৫ A USB-A")
+		(title "UPB-SCH-301 USB-A Channel 1 (TPS55288 + HUSB382 + USB-A 5A)")
 		(date "2026-12-22")
 		(rev "1.0")
 		(company "Universal Smart Power Bank Module")
-		(comment 1 "UPB-SCH-301 / USB-A চ্যানেল 1 — TPS55288 + HUSB382 + ৫ A USB-A")
+		(comment 1 "UPB-SCH-301 / UPB-SCH-301 USB-A Channel 1 (TPS55288 + HUSB382 + USB-A 5A)")
 	)
 	(lib_symbols
 		(symbol "UPB:C"
@@ -199,40 +199,40 @@
 		  )
 		)
 	)
-	(text "UPB-SCH-301 · USB-A চ্যানেল 1 — TPS55288 + HUSB382 + ৫ A USB-A"
+	(text "UPB-SCH-301 USB-A Channel 1 (TPS55288 + HUSB382 + USB-A 5A)"
 		(exclude_from_sim no)
 		(at 20.32 14.0 0)
-		(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
 		(uuid "60a513c6-1f72-50a9-99fb-27d54a4bf76f")
 	)
-	(text "U310 TPS55288 (২৬ পিন, TI SLVSF01B): buck side-এর হাই/লো FET Q311/Q312; SW2/BOOT2-এ বνακτήθηκε boost লেগ ইন্টিগ্রেটেড।"
+	(text "U310 TPS55288 (26-pin, TI SLVSF01B): buck-side HS/LS FETs Q311/Q312; boost leg integrated; SW2/BOOT2."
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "f6eed4d3-0eb6-50be-8e95-48091a7a7232")
 	)
-	(text "U311 HUSB382: পিন নম্বর Hynetek-এর পাবলিক সামারিতে নেই — পিনের নাম নম্বর হিসেবে ব্যবহার করা হয়েছে (provisional, docs/10)।"
+	(text "U311 HUSB382: pin numbers are not published by Hynetek - pin names are used as pin numbers (provisional, docs/10)."
 		(exclude_from_sim no)
 		(at 20.32 23.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "4e036f37-b41e-52b7-897b-18d8e948b0e5")
 	)
-	(text "আউটপুট: VBUS → R3101 ১০ mΩ সেন্স → J311 USB-A; ISP/ISN ও CSPA/CSNA একই শান্টে Kelvin।"
+	(text "Output: VBUS -> R3101 10 mOhm sense -> J311 USB-A; ISP/ISN and CSPA/CSNA Kelvin across the same shunt."
 		(exclude_from_sim no)
 		(at 20.32 27.12 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "4b4eae27-5916-5ba8-8a42-0e8c4f57b780")
 	)
-	(text "VIN (pin 3) = VBAT_PACK; EN/UVLO ডিভাইডার R3109/R3110; FSW, MODE, CDC, ILIM, COMP মান ডেটাশিট টেবিল অনুযায়ী নির্ধারিত হবে (OPEN-027)।"
+	(text "VIN (pin 3) = VBAT_PACK; EN/UVLO divider R3109/R3110; FSW, MODE, CDC, ILIM, COMP values per datasheet (OPEN-027)."
 		(exclude_from_sim no)
 		(at 20.32 30.52 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "afbd0024-229e-571e-b697-bc71946f0072")
 	)
-	(text "HUSB382-এর DPA/DMA → CH1_A_DP/DN; USB 2.0 ডেটা (hub) একই লাইনে — OPEN-022 এখনো খোলা।"
+	(text "HUSB382 DPA/DMA -> CH1_A_DP/DN; USB 2.0 data (hub) shares the same lines - OPEN-022 still open."
 		(exclude_from_sim no)
 		(at 20.32 33.92 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "7267bdf0-607a-58d7-b3cd-843368cc8c60")
 	)
 	(symbol

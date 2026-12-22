@@ -5,11 +5,11 @@
 	(uuid "eb0a79cd-80d3-5eb5-b71e-71b13e53b32b")
 	(paper "A3")
 	(title_block
-		(title "ইনপুট পাওয়ার পাথ ও সুরক্ষা — XT90, ফিউজ, TVS, রিভার্স-পোলারিটি")
+		(title "UPB-SCH-101 Input Power Path & Protection")
 		(date "2026-12-22")
 		(rev "1.0")
 		(company "Universal Smart Power Bank Module")
-		(comment 1 "UPB-SCH-101 / ইনপুট পাওয়ার পাথ ও সুরক্ষা — XT90, ফিউজ, TVS, রিভার্স-পোলারিটি")
+		(comment 1 "UPB-SCH-101 / UPB-SCH-101 Input Power Path & Protection")
 	)
 	(lib_symbols
 		(symbol "UPB:C"
@@ -198,46 +198,46 @@
 		  )
 		)
 	)
-	(text "UPB-SCH-101 · ইনপুট পাওয়ার পাথ ও সুরক্ষা — XT90, ফিউজ, TVS, রিভার্স-পোলারিটি"
+	(text "UPB-SCH-101 Input Power Path & Protection"
 		(exclude_from_sim no)
 		(at 20.32 14.0 0)
-		(effects (font (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 3.5 3.5) (thickness 0.6) bold) (justify left bottom))
 		(uuid "d2fa5861-f70d-56ec-b9a5-3a7d72955665")
 	)
-	(text "ব্যাটারি প্যাক: ১S–৭S Li-ion/Li-Po, ১S–৮S LiFePO4, ৩.২–৩০ V (DEC-037)।"
+	(text "Battery pack: 1S-7S Li-ion/Li-Po, 1S-8S LiFePO4, 3.2-30 V (DEC-037)."
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "c9757121-1a67-5e97-a92a-715b9a07f999")
 	)
-	(text "J101 XT90 → F101 ৪০ A ফিউজ → D101 SMBJ33A TVS → Q101/Q102 ব্যাক-টু-ব্যাক FET (গেট বায়াস R101/R102/D102)।"
+	(text "J101 XT90 -> F101 40 A fuse -> D101 SMBJ33A TVS -> Q101/Q102 back-to-back FETs (gate bias R101/R102/D102)."
 		(exclude_from_sim no)
 		(at 20.32 23.72 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "32081c7e-4401-5f7b-9d76-f00dda1932c0")
 	)
-	(text "Q101/Q102 = SiR880BDP-T1-RE3 (৮০ V, ৭০.৬ A Tc) — TI PMP41062 BOM item 40।"
+	(text "Q101/Q102 = SiR880BDP-T1-RE3, 80 V / 70.6 A (Tc) - TI PMP41062 BOM item 40."
 		(exclude_from_sim no)
 		(at 20.32 27.12 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "794b962c-0361-5f1b-a626-06eb09ae8375")
 	)
-	(text "R103/R104/D103: VBAT_PACK ÷ ১১ → ADC_VBAT (৩০ V-এ ২.৭৩ V)।"
+	(text "R103/R104/D103: VBAT_PACK / 11 -> ADC_VBAT (2.73 V at 30 V)."
 		(exclude_from_sim no)
 		(at 20.32 30.52 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "1b603b6b-5c57-5196-8a69-3210bb2874ff")
 	)
-	(text "DEC-059: R101-এর উপরের প্রান্ত VBAT_IN-এ (drain দিক) — উল্টো প্যাকে গেট অফ থাকে।"
+	(text "DEC-059: R101 top tied to VBAT_IN (drain side) so the gate stays off on reverse polarity."
 		(exclude_from_sim no)
 		(at 20.32 33.92 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "51b07fc8-4f6d-56c7-a7ec-e18e3ccb6a34")
 	)
-	(text "এই শিটে চার্জার নেই — DEC-044; ভবিষ্যৎ চার্জিং শুধু নথিতে (DEC-045)।"
+	(text "No charger on this sheet (DEC-044); future charging documented only (DEC-045)."
 		(exclude_from_sim no)
 		(at 20.32 37.32 0)
-		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(effects (font (face "DejaVu Sans") (size 1.5 1.5)) (justify left bottom))
 		(uuid "7e54a5d3-8c59-5eb3-b28d-ce98a9b2a406")
 	)
 	(symbol
