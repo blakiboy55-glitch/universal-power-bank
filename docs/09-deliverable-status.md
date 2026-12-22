@@ -35,6 +35,14 @@
 
 **BOM ও নেটলিস্ট:** `04-Component-Library/UPB-BOM.csv` (KiCad BOM এক্সপোর্ট) ও `06-Engineering-Documentation/UPB-Netlist.net` (KiCad নেটলিস্ট, ৩৫০ KB)।
 
+## ২ক. পিন-বাই-পিন কানেকশন মাস্টার লিস্ট (PDF)
+
+| ফাইল | অবস্থা |
+|---|---|
+| `07-Pin-Connection-Map/UPB-Pin-Connection-Map.pdf` | ✅ তৈরি — WeasyPrint + Noto Sans Bengali; ৩৩৭ কম্পোনেন্ট · ১৩৪৫ পিন · ৪৪২ নেট (৩০৩ সংযুক্ত + ১৩৯ NC); Cover, কম্পোনেন্ট সারসংক্ষেপ, প্রতি শিটের প্রতি কম্পোনেন্টের পিন টেবিল (পিন নম্বর, নাম, ধরন, নেট, সংযুক্ত পিন “+” চিহ্নে), নেট-ভিত্তিক সূচি ও NC তালিকা |
+| `07-Pin-Connection-Map/UPB-Pin-Connection-Map.html` | ✅ একই তথ্য, ব্রাউজারে |
+| `tools/kicad/pinmap.py` | ✅ নেটলিস্ট পার্স করে HTML বানায়; WeasyPrint PDF বানায় GitHub Actions-এ (`.github/workflows/pinmap.yml`) |
+
 ## ২. যা এই রিভিশনে করা হয়েছে
 
 1. KiCad ৮.০ নেটিভ স্কিমেটিক জেনারেটর `tools/kicad/gen.py` — ৯ শিট, প্রতিটি IC-এর যাচাইকৃত পিন টেবিল, global label দিয়ে নেট, `no_connect` ফ্ল্যাগ।

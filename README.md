@@ -19,6 +19,11 @@
 - [০৯ — ডেলিভারেবল স্ট্যাটাস ও খোলা কাজ](docs/09-deliverable-status.md)
 - [১০ — KiCad পিন টেবিল ও নতুন সিদ্ধান্ত](docs/10-kicad-pin-tables.md)
 
+## পিন-বাই-পিন কানেকশন মাস্টার লিস্ট
+
+- [PDF — UPB-Pin-Connection-Map.pdf](Universal-Power-Bank/07-Pin-Connection-Map/UPB-Pin-Connection-Map.pdf) — প্রতিটি কম্পোনেন্টের প্রতিটি পিনের নম্বর, নাম, ধরন, নেট ও একই নেটে যুক্ত সব পিন “+” চিহ্নে; মোট ৩৩৭ কম্পোনেন্ট · ১৩৪৫ পিন · ৪৪২ নেট (৩০৩ সংযুক্ত + ১৩৯ NC)।
+- [HTML — UPB-Pin-Connection-Map.html](Universal-Power-Bank/07-Pin-Connection-Map/UPB-Pin-Connection-Map.html) — একই তথ্য ব্রাউজারে; `tools/kicad/pinmap.py` নেটলিস্ট থেকে তৈরি করে, CI WeasyPrint দিয়ে PDF বানায়।
+
 ## সর্বশেষ প্রধান সিদ্ধান্ত
 
 - **ব্যাটারি:** ১S–৭S Li-ion/Li-Po ও ১S–৮S LiFePO4, ৩০ V সর্বোচ্চ; ৮S Li-ion ও ৯S LiFePO4 বাদ। BMS ব্যাটারি প্যাকের ভিতরে; প্রতি-সেল পর্যবেক্ষণ।
