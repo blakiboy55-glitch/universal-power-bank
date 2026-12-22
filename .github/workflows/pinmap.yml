@@ -1,0 +1,46 @@
+name: Pin connection map PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Universal-Power-Bank/06-Engineering-Documentation/UPB-Netlist.net
+      - tools/kicad/pinmap.py
+      - .github/workflows/pinmap.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pinmap:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate pin connection HTML
+        run: python3 tools/kicad/pinmap.py
+
+      - name: Install WeasyPrint and Lohit Bengali
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq weasyprint fonts-lohit-bengali
+
+      - name: Build PDF
+        run: |
+          weasyprint \
+            Universal-Power-Bank/07-Pin-Connection-Map/UPB-Pin-Connection-Map.html \
+            Universal-Power-Bank/07-Pin-Connection-Map/UPB-Pin-Connection-Map.pdf
+
+      - name: Publish to pinmap branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Universal-Power-Bank/07-Pin-Connection-Map
+          if git diff --cached --quiet; then
+            echo "pin connection map unchanged"
+          else
+            git commit -m "Build pin connection map PDF"
+            git push --force origin HEAD:pinmap
+          fi
