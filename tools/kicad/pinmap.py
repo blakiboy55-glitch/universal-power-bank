@@ -224,6 +224,9 @@ def build_html(sheets, comps, nets):
             others.append(o)
         if not others:
             return "—"
+        if len(others) > 12:
+            return ("%s নেট — মোট %d পিন; পূর্ণ তালিকা (+ চিহ্নে) নেট-সূচিতে"
+                    % (nets[idx]["name"], len(others)))
         others.sort(key=lambda o: (natkey(o["ref"]), pinkey(o["pin"])))
         return " + ".join(pin_label(o) for o in others)
 
@@ -284,7 +287,11 @@ def build_html(sheets, comps, nets):
         key=lambda s: (sheets.get(s, {}).get("order", 99), natkey(s)),
     )
     for sname in sheet_names:
+        if not sname:
+            continue  # root sheet (no components) — skip the empty section
         scomps = sorted(by_sheet.get(sname, []), key=lambda c: natkey(c["ref"]))
+        if not scomps:
+            continue
         smeta = sheets.get(sname, {})
         w('<div class="sheet">')
         w('<h2>%s — %s</h2>' % (esc(sname or "?"), esc(smeta.get("title", ""))))
