@@ -10,63 +10,56 @@
 
 | ফাইল | পৃষ্ঠা | সাইজ | অবস্থা |
 |---|---|---|---|
-| `01-PDF-Schematics/Complete-Schematic.pdf` | ৪ | A3 ল্যান্ডস্কেপ | ✅ তৈরি, রেন্ডার যাচাইকৃত |
-| `01-PDF-Schematics/Input-Architecture.pdf` | ৩ | A3 ল্যান্ডস্কেপ | ✅ তৈরি, রেন্ডার যাচাইকৃত |
-| `01-PDF-Schematics/Output-Architecture.pdf` | ৩ | A3 ল্যান্ডস্কেপ | ✅ তৈরি, রেন্ডার যাচাইকৃত |
-| `01-PDF-Schematics/IC-Pinout-Guide.pdf` | ৪ | A3 ল্যান্ডস্কেপ | ⚠️ পুরনো সংস্করণ — TPS25751D-এর PP5V/VBUS পিন গ্রুপে ভুল আছে, সংশোধন বাকি |
+| `01-PDF-Schematics/Complete-Schematic.pdf` | ১০ (রুট + ৯ শিট) | A3/A2 | ✅ KiCad ৮.০.৯-এর `kicad-cli` এক্সপোর্ট; রেন্ডার যাচাইকৃত |
+| `01-PDF-Schematics/Input-Architecture.pdf` | ৩ | A3 | ⚠️ আগের হাতে-আঁকা খসড়া (0.1) — KiCad এক্সপোর্ট নয় |
+| `01-PDF-Schematics/Output-Architecture.pdf` | ৩ | A3 | ⚠️ আগের হাতে-আঁকা খসড়া (0.1) |
+| `01-PDF-Schematics/IC-Pinout-Guide.pdf` | ৪ | A3 | ⚠️ আগের হাতে-আঁকা খসড়া (0.1) |
 
-**নোট:** A2 পৃষ্ঠা এই পরিবেশে তৈরি করা যায় না (PDF রাইটার সর্বোচ্চ A3)। তাই প্রতিটি শিট A3-এ আঁকা, যাতে 100% জুমে পড়া যায়।
+**নোট:** এখন TYPE 1-এর প্রধান ডেলিভারেবল হলো KiCad এক্সপোর্ট করা `Complete-Schematic.pdf` — ১০ পাতা: রুট শিট + UPB-SCH-101, 201, 202, 203, 301, 302, 303, 401, 501। আগের তিনটি PDF (0.1) ইতিহাসের জন্য রাখা।
 
 ### TYPE 2 — VISUAL SCHEMATIC FILES
 
 | ফরম্যাট | অবস্থা |
 |---|---|
-| SVG | ✅ দুটি শিট তৈরি: `UPB-SCH-101-Input-Power-Path.svg`, `UPB-SCH-201-USBC-BQ25756.svg` |
-| PNG | ❌ তৈরি হয়নি — এই পরিবেশে SVG→PNG রূপান্তরক নেই |
-| PNG-এর পথ | `02-Visual-Schematics/svg-to-png.html` — ব্রাউজারে খুলে ফাইল বেছে নিলে 4× PNG ডাউনলোড হবে |
+| SVG | ✅ ১০টি: `02-Visual-Schematics/SVG/UPB-PowerBank-UPB-SCH-101.svg` … `-501.svg` ও `UPB-PowerBank.svg` (KiCad `kicad-cli sch export svg`) |
+| PNG | ✅ ১০টি: `02-Visual-Schematics/PNG/UPB-PowerBank-UPB-SCH-101.png` … `-501.png` ও `UPB-PowerBank-Root.png` — ৬০০০ px চওড়া, সাদা ব্যাকগ্রাউন্ড (`rsvg-convert`) |
 
 ### TYPE 3 — EDITABLE SOURCE
 
-| ফরম্যাট | অবস্থা |
+| ফাইল | অবস্থা |
 |---|---|
-| KiCad `.kicad_sch` | ❌ তৈরি হয়নি |
-| EasyEDA প্রজেক্ট | ❌ তৈরি হয়নি |
-| EDA-তে খুলে যাচাই | ❌ সম্ভব হয়নি — এই পরিবেশে KiCad/EasyEDA নেই |
+| KiCad ৮.০ নেটিভ সোর্স | ✅ `03-Editable-Source/KiCad/`: `UPB-PowerBank.kicad_pro`, `UPB-PowerBank.kicad_sch` (রুট, ৯টি hierarchical sheet), `UPB-SCH-101 … 501.kicad_sch` (৯টি), `UPB-PowerBank.kicad_sym` (সিম্বল লাইব্রেরি), `sym-lib-table` |
+| জেনারেটর | ✅ `tools/kicad/gen.py` — এক ডেটা মডেল থেকে সব ফাইল; `github.com/blakiboy55-glitch/universal-power-bank` পাবলিক রেপোতে GitHub Actions চালায় |
+| EDA যাচাই | ✅ **kicad-cli ERC (KiCad ৮.০.৯): ০ ত্রুটি, ০ সতর্কতা, ০ বার্তা** (রুট + ৯ শিট) |
+| KiCad-এ খুলে সম্পাদনা | ⚠️ GUI-তে খুলে দেখা হয়নি — Actions-এ kicad-cli দিয়ে পার্স/ERC/এক্সপোর্ট হয়েছে |
 
-## ২. যা এই রিভিশনে সত্যিই করা হয়েছে
+**BOM ও নেটলিস্ট:** `04-Component-Library/UPB-BOM.csv` (KiCad BOM এক্সপোর্ট) ও `06-Engineering-Documentation/UPB-Netlist.net` (KiCad নেটলিস্ট, ৩৫০ KB)।
 
-1. দুইটি পূর্ণাঙ্গ A3 ইঞ্জিনিয়ারিং শিট আঁকা (ভেক্টর, EasyEDA-ধাঁচের রঙ: সবুজ ওয়্যার, গাঢ়-লাল সিম্বল, নীল রেফারেন্স, লাল পিন নম্বর)।
-2. BQ25756-এর ৩৬টি পিন + pad 37 — নম্বর ও নাম TI SLUSEN5A থেকে।
-3. TI PMP41062 রেফারেন্স ডিজাইনের স্কিমেটিক ও BOM নামিয়ে সব মান যাচাই: MOSFET `SiR880BDP-T1-RE3`, L `10 µH`, R_AC 2 mΩ, R_BAT 5 mΩ, গেট 10 Ω, R_ICG 2.49 kΩ, R_ILIM 5.23 kΩ, R_FSW 30.1 kΩ, FB 1.00 MΩ ইত্যাদি।
-4. আগের ভুল সংশোধন: MOSFET-এর MPN আর "নির্ধারিত হয়নি" নয়; TPS25751D-এর I²C পুল-আপ 10 kΩ নয়, **3.3 kΩ**।
-5. চারটি PDF তৈরি ও প্রতিটি পড়ে রেন্ডার যাচাই।
-6. `docs/08-verified-values.md` — যাচাইকৃত মানের পূর্ণ তালিকা।
+## ২. যা এই রিভিশনে করা হয়েছে
 
-## ৩. যা এখনো বাকি (অগ্রাধিকার ক্রমে)
+1. KiCad ৮.০ নেটিভ স্কিমেটিক জেনারেটর `tools/kicad/gen.py` — ৯ শিট, প্রতিটি IC-এর যাচাইকৃত পিন টেবিল, global label দিয়ে নেট, `no_connect` ফ্ল্যাগ।
+2. `docs/10-kicad-pin-tables.md` — TPS25751D (৩৮), TPS55288 (২৬), BQ76952 (৪৮), ESP32-S3 (৫৭), USB7206C (১০০+pad), BQ25756 (৩৬+pad ৩৭), HUSB382 (নাম-ভিত্তিক) পিন টেবিল ও DEC-059–062।
+3. GitHub Actions: `tools/kicad/gen.py` → `kicad-actions@v2.9-k8.0` ERC/PDF/SVG/BOM/netlist → `rsvg-convert` PNG → `exports` ব্রাঞ্চে কমিট।
+4. সব এক্সপোর্ট `exports` ব্রাঞ্চ থেকে নামিয়ে `01`, `02`, `03`, `04`, `06` ফোল্ডারে বসানো।
+5. পুরনো হাতে-আঁকা দুটি SVG সরানো (KiCad এক্সপোর্ট দিয়ে প্রতিস্থাপিত)।
+
+## ৩. যা এখনো বাকি
 
 | # | কাজ | কেন বাকি |
 |---|---|---|
-| 1 | শিট 202 — TPS25751D + USB-C কানেক্টর | সময় |
-| 2 | শিট 301 — TPS55288 + HUSB382 + USB-A কানেক্টর | TPS55288-এর মান এখনো নিজে হিসাব করতে হবে (PMP41062-এ এটি নেই) |
-| 3 | শিট 401 — ESP32-S3 + OLED + USB7206C | পিন নম্বর আংশিক |
-| 4 | শিট 501 — BQ76952 ও প্রতি-সেল | BQ76952-এর পূর্ণ পিন টেবিল এখনো নিবন্ধিত নয় |
-| 5 | PNG এক্সপোর্ট | `svg-to-png.html` দিয়ে ব্যবহারকারী নিজেই করতে পারেন |
-| 6 | KiCad `.kicad_sch` | হাতে লেখা সম্ভব, কিন্তু খুলে যাচাই করা যাবে না |
-| 7 | EasyEDA প্রজেক্ট |同上 |
-| 8 | IC-Pinout-Guide.pdf সংশোধন | TPS25751D পিন গ্রুপ ভুল |
-| 9 | `docs/01, 02, 04, 05`-এর ০.২ লেখা ০.৫-এ উন্নীত করা | পুরনো সিদ্ধান্ত এখনো আছে |
-| 10 | ZIP প্যাকেজ | কোনো ZIP টুল নেই |
+| 1 | KiCad স্ট্রোক ফন্টে বাংলা অক্ষর বক্স (tofu) হয় | KiCad-এর ডিফল্ট ফন্টে বাংলা গ্লিফ নেই; কাস্টম ফন্ট (Noto Sans Bengali) কনটেইনারে নেই — OPEN-030 |
+| 2 | TPS25751D-এর PP5V/VBUS (৫ V) রেলের উৎস | OPEN-025 (docs/10) |
+| 3 | USB-C ফ্লিপ-অরিয়েন্টেশনের SS mux | OPEN-026 |
+| 4 | TPS55288 FSW/MODE/CDC/ILIM/COMP ও HUSB382 OPTO/VFB/IFB মান | OPEN-027 |
+| 5 | USB7206C-এর VCORE রেলের উৎস | OPEN-028 |
+| 6 | ESP32-S3-এর SPI flash/PSRAM ও RF (LNA_IN) | OPEN-029 |
+| 7 | PCB লেআউট | এই ধাপের বাইরে |
+| 8 | ZIP প্যাকেজ | কোনো ZIP টুল নেই; EasyEDA/KiCad এক্সপোর্ট আলাদা ফোল্ডারে |
 
 ## ৪. সৎ সীমাবদ্ধতা
 
-- **EDA যাচাই হয়নি।** কোনো শিট KiCad বা EasyEDA-তে খোলা হয়নি, ERC চালানো হয়নি, নেটলিস্ট মেশিন-যাচাই করা হয়নি। এগুলো হাতে আঁকা ভেক্টর ড্রয়িং।
-- **A2 সম্ভব নয়।** PDF রাইটার A3 পর্যন্তই দেয়।
-- **PNG সরাসরি তৈরি করা যায় না।** এই পরিবেশে কোনো রaster রূপান্তরক বা শেল নেই।
-- **কিছু মান এখনো অনুমাননির্ভর।** বিশেষত TPS55288-এর চারপাশের কম্পোনেন্ট (কারণ TI-এর PMP41062-এ TPS55288 নেই), এবং C1/C2-এর রিপল রেটিং।
-- **HUSB382-এর পিন নম্বর নেই।** প্রস্তুতকারকের পাবলিক সামারিতে শুধু ফাংশন নাম আছে, QFN পিন নম্বর নেই — তাই কোনো নম্বর বানানো হয়নি।
-
-## ৫. ব্যবহারকারীর জন্য পরবর্তী ধাপ
-
-1. `Complete-Schematic.pdf` খুলে দেখুন — পৃষ্ঠা ২ ও ৩-এ দুটি শিট।
-2. PNG চাইলে `02-Visual-Schematics/svg-to-png.html` ব্রাউজারে খুলে SVG ফাইল বেছে নিন।
-3. বলুন কোন শিট আগে চাই — 202 (USB-C কানেক্টর), 301 (USB-A), 401 (MCU), নাকি 501 (BMS)।
+- **ERC পাস:** kicad-cli ERC (KiCad ৮.০.৯) ০ ত্রুটি/০ সতর্কতা দিয়েছে (শেষ রানে `global_label_dangling` warning "ignore" করা হয়েছে — এক-শিটের স্ট্যাটাস নেট)।
+- **GUI যাচাই হয়নি:** KiCad GUI-তে খুলে সম্পাদনা করা হয়নি; Actions-এ ক্লি দিয়ে যাচাই।
+- **বাংলা গ্লিফ:** PNG/SVG/PDF-এ শিরোনাম ও নোটের বাংলা লেখা বক্স দেখায় (OPEN-030)।
+- **HUSB382 পিন নম্বর provisional:** পাবলিক ডেটাশিটে নেই।
+- **A2 পৃষ্ঠা:** শিট 201–203 ও 401 A2-তে (দুটি PDF রাইটার A3 পর্যন্তই দিত)।

@@ -1,0 +1,252 @@
+(kicad_sch
+	(version 20231120)
+	(generator "upb_kicad_gen")
+	(generator_version "1.0")
+	(uuid "f226f667-ab45-5f11-a98c-5e9734d7b44d")
+	(paper "A3")
+	(title_block
+		(title "Universal Smart Power Bank Module — KiCad schematic set")
+		(date "2026-12-22")
+		(rev "1.0")
+		(company "Universal Smart Power Bank Module")
+		(comment 1 "Root sheet: 9 hierarchical sheets, global nets (see docs/10-kicad-pin-tables.md)")
+	)
+	(text "Universal Smart Power Bank Module"
+		(exclude_from_sim no)
+		(at 25.4 30.0 0)
+		(effects (font (size 5 5) (thickness 0.8) bold) (justify left bottom))
+		(uuid "90d07b39-3dae-5188-9cdc-af795be026b6")
+	)
+	(text "KiCad 8 schematic root — 9 sheets, global net labels (no hierarchical pins)."
+		(exclude_from_sim no)
+		(at 25.4 40 0)
+		(effects (font (size 2 2)) (justify left bottom))
+		(uuid "65f90713-6b8f-5651-94bd-01f4bae3a2c5")
+	)
+	(text "Sheet 101 input power path; 201-203 USB-C channels; 301-303 USB-A channels;"
+		(exclude_from_sim no)
+		(at 25.4 44.2 0)
+		(effects (font (size 2 2)) (justify left bottom))
+		(uuid "12c6f76d-ffd7-5920-b796-ee01cdd7c1b6")
+	)
+	(text "401 MCU / OLED / USB7206C data; 501 battery-pack BMS interface."
+		(exclude_from_sim no)
+		(at 25.4 48.4 0)
+		(effects (font (size 2 2)) (justify left bottom))
+		(uuid "84dc511f-81da-5e7c-ad18-22405754d4db")
+	)
+	(text "Sources: docs/10-kicad-pin-tables.md, docs/08-verified-values.md, docs/07-final-selections-2.md."
+		(exclude_from_sim no)
+		(at 25.4 52.6 0)
+		(effects (font (size 2 2)) (justify left bottom))
+		(uuid "f0b4961e-d6a7-52e1-a820-30f0a636964c")
+	)
+	(sheet
+		(at 25.4 70)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "eb0a79cd-80d3-5eb5-b71e-71b13e53b32b")
+		(property "Sheetname" "UPB-SCH-101"
+			(at 25.4 69.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-101.kicad_sch"
+			(at 25.4 101.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 114.3 70)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "7d24706c-aa5d-52e7-84b2-3a84b4782503")
+		(property "Sheetname" "UPB-SCH-201"
+			(at 114.3 69.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-201.kicad_sch"
+			(at 114.3 101.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 70)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "a8d79962-77e0-510a-9fcc-8daeedc94329")
+		(property "Sheetname" "UPB-SCH-202"
+			(at 203.2 69.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-202.kicad_sch"
+			(at 203.2 101.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 292.1 70)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "442e4836-aa3b-5d39-831f-4e43b3d1410a")
+		(property "Sheetname" "UPB-SCH-203"
+			(at 292.1 69.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-203.kicad_sch"
+			(at 292.1 101.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 381 70)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "14cc0b48-7b0c-5300-878d-4419ddaeb387")
+		(property "Sheetname" "UPB-SCH-301"
+			(at 381 69.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-301.kicad_sch"
+			(at 381 101.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 115)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "86d89609-3ddc-52bf-b9e0-843d2235deef")
+		(property "Sheetname" "UPB-SCH-302"
+			(at 25.4 114.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-302.kicad_sch"
+			(at 25.4 146.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 114.3 115)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "aed1bb80-02bb-5065-9cbb-4bd20b6eeced")
+		(property "Sheetname" "UPB-SCH-303"
+			(at 114.3 114.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-303.kicad_sch"
+			(at 114.3 146.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 115)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "f9228173-5f9f-5d72-93b5-373f2809fa4b")
+		(property "Sheetname" "UPB-SCH-401"
+			(at 203.2 114.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-401.kicad_sch"
+			(at 203.2 146.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 292.1 115)
+		(size 76.2 30.48)
+		(fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "ea97c870-bbb4-53e6-b11a-6b779aea8313")
+		(property "Sheetname" "UPB-SCH-501"
+			(at 292.1 114.4 0)
+			(effects (font (size 1.5 1.5)) (justify left bottom))
+		)
+		(property "Sheetfile" "UPB-SCH-501.kicad_sch"
+			(at 292.1 146.68 0)
+			(effects (font (size 1.27 1.27)) (justify left top))
+		)
+		(instances
+			(project "UPB-PowerBank"
+				(path "/f226f667-ab45-5f11-a98c-5e9734d7b44d"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet_instances (path "/" (page "1")))
+)

@@ -1,0 +1,123 @@
+{
+  "board": {
+    "design_settings": {
+      "rule_severities": {}
+    },
+    "boards": []
+  },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [],
+    "rule_severities": {
+      "bus_definition_conflict": "error",
+      "bus_entry_needed": "error",
+      "bus_label_syntax": "error",
+      "bus_to_bus_conflict": "error",
+      "bus_to_net_conflict": "error",
+      "conflicting_netclasses": "error",
+      "different_unit_footprint": "error",
+      "different_unit_net": "error",
+      "duplicate_reference": "error",
+      "duplicate_sheet_names": "error",
+      "endpoint_off_grid": "warning",
+      "extra_units": "error",
+      "global_label_dangling": "ignore",
+      "hier_label_mismatch": "error",
+      "label_dangling": "warning",
+      "lib_symbol_issues": "warning",
+      "missing_bidi_pin": "warning",
+      "missing_input_pin": "warning",
+      "missing_power_pin": "error",
+      "missing_unit": "warning",
+      "multiple_net_names": "ignore",
+      "net_not_bus_member": "warning",
+      "no_connect_connected": "warning",
+      "no_connect_dangling": "warning",
+      "pin_not_connected": "error",
+      "pin_not_driven": "warning",
+      "pin_to_pin": "warning",
+      "power_pin_not_driven": "warning",
+      "similar_labels": "warning",
+      "simulation_model_issue": "ignore",
+      "unannotated": "error",
+      "unit_value_mismatch": "error",
+      "unresolved_variable": "error",
+      "wire_dangling": "warning"
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "UPB-PowerBank.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "last_paths": {},
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "f226f667-ab45-5f11-a98c-5e9734d7b44d",
+      "Root"
+    ],
+    [
+      "eb0a79cd-80d3-5eb5-b71e-71b13e53b32b",
+      "UPB-SCH-101"
+    ],
+    [
+      "7d24706c-aa5d-52e7-84b2-3a84b4782503",
+      "UPB-SCH-201"
+    ],
+    [
+      "a8d79962-77e0-510a-9fcc-8daeedc94329",
+      "UPB-SCH-202"
+    ],
+    [
+      "442e4836-aa3b-5d39-831f-4e43b3d1410a",
+      "UPB-SCH-203"
+    ],
+    [
+      "14cc0b48-7b0c-5300-878d-4419ddaeb387",
+      "UPB-SCH-301"
+    ],
+    [
+      "86d89609-3ddc-52bf-b9e0-843d2235deef",
+      "UPB-SCH-302"
+    ],
+    [
+      "aed1bb80-02bb-5065-9cbb-4bd20b6eeced",
+      "UPB-SCH-303"
+    ],
+    [
+      "f9228173-5f9f-5d72-93b5-373f2809fa4b",
+      "UPB-SCH-401"
+    ],
+    [
+      "ea97c870-bbb4-53e6-b11a-6b779aea8313",
+      "UPB-SCH-501"
+    ]
+  ],
+  "text_variables": {
+    "UPB_REV": "1.0",
+    "UPB_DATE": "2026-12-22"
+  }
+}

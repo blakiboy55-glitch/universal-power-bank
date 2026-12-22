@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "UPB")(type "KiCad")(uri "${KIPRJMOD}/UPB-PowerBank.kicad_sym")(options "")(descr "Universal Smart Power Bank Module symbols"))
+)
