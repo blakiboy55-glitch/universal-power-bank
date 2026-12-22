@@ -15,7 +15,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate KiCad schematic source
-        run: python3 tools/kicad/gen.py
+        run: |
+          python3 tools/kicad/gen.py
+          mkdir -p exports
 
       - name: KiCad actions (ERC + PDF + SVG + BOM + netlist)
         uses: actions-for-kicad/kicad-actions@v2.9-k8.0

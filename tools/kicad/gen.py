@@ -312,27 +312,27 @@ def geometry(part, symb, px, py):
 
 
 def place(sheet, lib, page_w, page_h, top):
-    """Sequential packer.  Returns (placed, overflow, used_h)."""
+    """Sequential packer.  Symbol anchors are snapped to the 1.27 mm grid so
+    every pin endpoint, wire end and label sits on the connection grid."""
     cx, cy = MARGIN, top
-    row_h = 0.0
+    row_bottom = top
     placed = []
     for part in sheet.parts:
         symb = lib.symbols[part.sym]
-        pins0, wires0, bbox = geometry(part, symb, 0.0, 0.0)
+        _p, _w, bbox = geometry(part, symb, 0.0, 0.0)
         w = bbox[2] - bbox[0]
-        h = bbox[3] - bbox[1]
         if cx + w > page_w - MARGIN and cx > MARGIN + 0.01:
             cx = MARGIN
-            cy += row_h + 10.16
-            row_h = 0.0
-        px = cx - bbox[0]
-        py = cy - bbox[1]
+            cy = row_bottom + 10.16
+            row_bottom = cy
+        px = round((cx - bbox[0]) / 1.27) * 1.27
+        py = round((cy - bbox[1]) / 1.27) * 1.27
         pins, wires, bb = geometry(part, symb, px, py)
         placed.append((part, px, py, pins, wires, bb))
-        cx += w + 10.16
-        row_h = max(row_h, h)
-    overflow = (cy + row_h) > (page_h - BOTTOM)
-    return placed, overflow, cy + row_h
+        cx = bb[2] + 10.16
+        row_bottom = max(row_bottom, bb[3])
+    overflow = row_bottom > (page_h - BOTTOM)
+    return placed, overflow, row_bottom
 
 
 # --------------------------------------------------------------------------
